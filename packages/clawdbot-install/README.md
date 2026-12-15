@@ -1,60 +1,27 @@
 # clawdbot-install
 
-One-shot npm/npx installer for **ClawdBot Go** — the same surface as:
+One-shot CLI installer for the Solana-native ClawdBot runtime. Linux/macOS x64 or arm64; Node 20+ (22 recommended), Git and Go 1.26.4 or a compatible toolchain required. Downloads the pinned source from Solizardking/clawd-bot, builds the Go executable and installs only the binary. No wallet creation, funding requests, automatic agent start, edge installer or sidecar setup.
 
-```bash
-curl -fsSL https://install.cheshireterminal.ai | bash
-curl -fsSL https://install.onchainai.fund | bash
-curl -fsSL https://raw.githubusercontent.com/Solizardking/clawdbot-go/main/install.sh | bash
+## Registry commands (after this candidate is published)
+
+```sh
+npx --yes clawdbot-install@1.0.4-rc.1 --dry-run
+npx --yes clawdbot-install@1.0.4-rc.1
+export PATH="$HOME/.local/bin:$PATH"
+clawdbot version
 ```
 
-## Install
+Existing executable replacement requires --replace; inspect the source and dry-run first. Options: --bin-dir PATH, --ref FULL_SHA, --replace, --dry-run, --version, --help. Legacy --complete and edge URL flags are intentionally unsupported; the old installer can request funding and is not equivalent to this CLI-only installer.
 
-```bash
-npx clawdbot-install
-# or
-npm i -g clawdbot-install && clawdbot-install
-```
+## From source without a registry release
 
-### Dry-run (no `$HOME` mutation, no network install)
-
-```bash
-npx clawdbot-install --dry-run
-# or
-CLAWDBOT_INSTALL_DRY_RUN=1 npx clawdbot-install
-```
-
-Prints a JSON plan with `primaryUrl`, `fallbackUrl`, `env`, and the equivalent curl command. The plan always references the real installer upstream (`install.cheshireterminal.ai` and/or raw `install.sh`).
-
-### Full stack
-
-```bash
-npx clawdbot-install --complete
-# equivalent:
-curl -fsSL https://install.cheshireterminal.ai | bash
-```
-
-## Options
-
-| Flag | Meaning |
-|------|---------|
-| `--dry-run`, `-n` | Resolve plan only |
-| `--complete` | `CLAWDBOT_INSTALL_COMPLETE=1` |
-| `--core-ai` | `CLAWDBOT_INSTALL_CORE_AI=1` |
-| `--prefer-edge` | Use `https://install.cheshireterminal.ai` (default) |
-| `--prefer-raw` | Use raw GitHub `install.sh` |
-| `--dir <path>` | Install home |
-| `--ref <ref>` | Git/archive ref (default `main`) |
-
-## Publish
-
-```bash
-cd packages/clawdbot-install
+```sh
+git clone https://github.com/Solizardking/clawd-bot.git
+cd clawd-bot/packages/clawdbot-install
 npm test
 npm pack
-npm publish --access public
+npm exec --yes --package=./clawdbot-install-1.0.4-rc.1.tgz -- clawdbot-install --dry-run
+npm exec --yes --package=./clawdbot-install-1.0.4-rc.1.tgz -- clawdbot-install
 ```
 
-## License
-
-MIT — see [LICENSE](./LICENSE).
+The source commit and local executable digest in the receipt are not an independent reproducible-build or formal verification certificate. This package uses mixed license terms: MIT for existing code and CLAWD noncommercial evaluation terms for the newly marked source installer. See LICENSE-BOUNDARY.md, LICENSE and LICENSE.CLAWD. Registry publication and full install evidence remain pending.

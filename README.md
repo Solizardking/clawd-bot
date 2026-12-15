@@ -29,6 +29,22 @@ The verification foundation uses the Lean toolchain pinned by our research clien
 | Verification | `formal/`, `docs/FORMAL-VERIFICATION.md` | Pinned Lean client checkout, proof source, CI evidence |
 | AXIOM / HADES | External review and evidence systems | Proposed integration; not certified |
 
+## Install with npm (release candidate)
+
+Linux/macOS x64 or arm64; Node 20+ (22 recommended), Git, and Go 1.26.4 required. The npm installer builds the pinned ClawdBot CLI directly from this repository and does not run the old edge installer, create a wallet, request funds, or start an agent.
+
+Once the candidate versions are published:
+
+```sh
+npx --yes clawdbot-install@1.0.4-rc.1 --dry-run
+npx --yes clawdbot-install@1.0.4-rc.1
+export PATH="$HOME/.local/bin:$PATH"
+clawdbot version
+npx --yes clawd-bot@1.0.1-rc.1 version
+```
+
+See [installer README](packages/clawdbot-install/README.md) for local tarball commands, options and replacement policy; [launcher README](packages/clawd-bot/README.md) for the desktop and CLI. Registry availability and live install are not yet confirmed. Full-stack migration remains a separate reviewed operation.
+
 ## Start from source
 
 Use this repository rather than an unverified remote installer. Review the configuration and migration steps before running anything that imports credentials or modifies your existing home directory.
@@ -64,8 +80,8 @@ Run the candidate in the pinned Lean Solana Client environment following [the ve
 
 [Migration](MIGRATE.md) · [Release readiness](OPEN_SOURCE_READINESS.md) · [License](LICENSE)
 
-Existing license and attribution are unchanged.
+Existing MIT grants and attribution are preserved. The newly marked source-install module is under [CLAWD noncommercial evaluation terms](LICENSE.CLAWD); see [license boundary](LICENSE-BOUNDARY.md).
 
 ## Native Lean bridge (candidate)
 
-[Phase 2a](docs/LEAN-NATIVE-BRIDGE.md) uses the reusable Lean client action for offline unsigned message parity. CI is pending; production execution remains unchanged.
+[Phase 2a](docs/LEAN-NATIVE-BRIDGE.md) uses the reusable Lean client action for offline unsigned message parity. PR #4's native bridge CI passed on its reviewed head ([run 49634795234](https://github.com/Solizardking/clawd-bot/actions/runs/49634795234)); production execution remains unchanged.

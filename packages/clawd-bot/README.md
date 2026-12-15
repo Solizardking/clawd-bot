@@ -1,30 +1,12 @@
 # clawd-bot
 
-npm launcher for **Clawd Bot** — the Solana-native agent desktop and CLI.
+npm launcher for the ClawdBot Go runtime. The launcher does not contain the native executable. Install it separately using the reviewed clawdbot-install package; npm registry commands below require the candidate versions to be published.
 
-```bash
-npx clawd-bot
-npx clawd-bot desktop
+```sh
+npx --yes clawdbot-install@1.0.4-rc.1 --dry-run
+npx --yes clawdbot-install@1.0.4-rc.1
+export PATH="$HOME/.local/bin:$PATH"
+npx --yes clawd-bot@1.0.1-rc.1 version
 ```
 
-If the Go binary is not on PATH:
-
-```bash
-npx clawdbot-install --complete
-curl -fsSL https://install.cheshireterminal.ai | bash
-```
-
-Identity is the spawn canon: `CLAWD.md`, `CONSTITUTION.md`, `SOUL.md`, `six-laws.md`. The desktop lets users choose Core AI skills (Helius, Solana MCP, v3, …) and zero services.
-
-## Publish
-
-```bash
-cd packages/clawd-bot
-npm test
-npm pack
-npm publish --access public
-```
-
-## License
-
-MIT
+Run `npx --yes clawd-bot@1.0.1-rc.1 --help` for launcher help, or `npx --yes clawd-bot@1.0.1-rc.1 desktop` explicitly for the desktop. Do not enable signing or trading merely to test installation. Source: https://github.com/Solizardking/clawd-bot. The launcher remains MIT; the separate installer has its own license boundaries.

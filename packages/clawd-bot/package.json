@@ -1,21 +1,22 @@
 {
   "name": "clawd-bot",
-  "version": "1.0.0",
-  "description": "Clawd Bot — sovereign Solana agent desktop, CLI, Core AI skills, and zero services",
+  "version": "1.0.1-rc.1",
+  "description": "ClawdBot Solana agent runtime CLI launcher",
   "type": "module",
   "license": "MIT",
   "author": "Clawd / Solizardking",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Solizardking/clawdbot-go.git",
+    "url": "git+https://github.com/Solizardking/clawd-bot.git",
     "directory": "packages/clawd-bot"
   },
-  "homepage": "https://github.com/Solizardking/clawdbot-go#readme",
+  "homepage": "https://github.com/Solizardking/clawd-bot#readme",
   "bugs": {
-    "url": "https://github.com/Solizardking/clawdbot-go/issues"
+    "url": "https://github.com/Solizardking/clawd-bot/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "tag": "next"
   },
   "keywords": [
     "clawdbot",
