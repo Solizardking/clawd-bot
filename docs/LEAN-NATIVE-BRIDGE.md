@@ -1,0 +1,5 @@
+# Native Lean bridge — phase 2a candidate
+
+The workflow uses the public Lean Solana Client action at immutable commit `b58290323a91cb7988d59c0c0a5170aaab6adb23` (upstream PR #33). It checks the existing abstract wallet-policy proof and builds a separate experimental unsigned legacy System transfer message writer using lsc. Four synthetic fixtures are compared with the existing Go Solana SDK message builder, including integer boundary values. This is finite byte-level parity, not a refinement proof of either implementation. No key generation, signer, transport, RPC or live execution is involved.
+
+The native candidate does not replace the existing Go runtime, and it does not reuse the production signed writer yet. CI must pass at the exact commit before claiming the fixtures match. Subsequent gates include shared writer extraction, broader account and instruction semantics, independent compiler correspondence, signing boundary review, and separately approved deployment. Missing evidence does not authorize execution.

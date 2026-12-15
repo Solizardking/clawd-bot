@@ -65,3 +65,7 @@ Run the candidate in the pinned Lean Solana Client environment following [the ve
 [Migration](MIGRATE.md) · [Release readiness](OPEN_SOURCE_READINESS.md) · [License](LICENSE)
 
 Existing license and attribution are unchanged.
+
+## Native Lean bridge (candidate)
+
+[Phase 2a](docs/LEAN-NATIVE-BRIDGE.md) uses the reusable Lean client action for offline unsigned message parity. CI is pending; production execution remains unchanged.

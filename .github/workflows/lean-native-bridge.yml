@@ -1,0 +1,27 @@
+name: Lean native message bridge
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - id: lean
+        uses: Solizardking/lean-solana-client@b58290323a91cb7988d59c0c0a5170aaab6adb23
+        with:
+          proof-files: formal/Policy.lean
+          native-fixtures: 'true'
+      - name: Compare native messages to Go SDK
+        env:
+          CLAWD_LEAN_FIXTURE: ${{ steps.lean.outputs.native-fixture-path }}
+          CLAWD_REQUIRE_LEAN_FIXTURE: '1'
+        run: go test -count=1 ./pkg/leanbridge ./pkg/solanapolicy ./pkg/laws
