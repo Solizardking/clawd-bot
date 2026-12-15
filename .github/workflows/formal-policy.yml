@@ -1,0 +1,48 @@
+name: Formal policy candidate
+
+on:
+  pull_request:
+    paths:
+      - 'formal/**'
+      - 'pkg/solanapolicy/**'
+      - 'pkg/laws/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/formal-policy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-and-conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Solizardking/lean-solana-client
+          ref: f11302363071717f720c2be8205988d62705264b
+          path: lean-client
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install client Lean toolchain
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check
+        shell: bash
+        run: |
+          test "$(git -C lean-client rev-parse HEAD)" = "f11302363071717f720c2be8205988d62705264b"
+          test "$(cat lean-client/lean-toolchain)" = "leanprover/lean4:v4.36.0"
+          cd lean-client
+          lake env lean --version
+          lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/formal/Policy.lean"
+      - name: Synthetic Go conformance
+        run: go test -count=1 ./pkg/solanapolicy ./pkg/laws
