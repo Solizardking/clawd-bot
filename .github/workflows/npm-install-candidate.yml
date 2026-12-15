@@ -1,0 +1,52 @@
+name: ClawdBot npm install candidate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test --prefix packages/clawdbot-install
+      - run: npm test --prefix packages/clawd-bot
+      - run: node scripts/test-npm-install.mjs
+  source-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install pinned native runtime in isolated directory
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/clawd-install-test"
+          cd packages/clawdbot-install
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npm exec --yes --package="$RUNNER_TEMP/clawdbot-install-1.0.4-rc.1.tgz" -- clawdbot-install --bin-dir "$RUNNER_TEMP/clawd-install-test" > "$RUNNER_TEMP/clawd-install-receipt.json"
+          test -x "$RUNNER_TEMP/clawd-install-test/clawdbot"
+          sha256sum "$RUNNER_TEMP/clawd-install-test/clawdbot" || shasum -a 256 "$RUNNER_TEMP/clawd-install-test/clawdbot"
+        # Do not launch the agent or run any wallet initialization.

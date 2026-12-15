@@ -11,7 +11,7 @@ test("default launch is desktop", () => {
   assert.equal(plan.product, "Clawd Bot");
   assert.equal(plan.sub, "desktop");
   assert.equal(plan.argv[0], "desktop");
-  assert.ok(plan.install.curl.includes("install.cheshireterminal.ai"));
+  assert.ok(plan.install.preview.includes("--dry-run"));
 });
 
 test("desktop alias is preserved", () => {

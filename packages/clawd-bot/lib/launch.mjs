@@ -44,8 +44,8 @@ export function resolveLaunch(args = []) {
     sub,
     argv: sub === "desktop" ? ["desktop", ...args.slice(args[0] === "desktop" || args[0] === "app" ? 1 : 0)] : args,
     install: {
-      npm: "npx clawdbot-install --complete",
-      curl: "curl -fsSL https://install.cheshireterminal.ai | bash",
+      npm: "npx clawdbot-install",
+      preview: "npx clawdbot-install --dry-run",
     },
   };
 }
@@ -62,8 +62,8 @@ Launch Clawd Bot (desktop skills picker by default).
 
 If the Go binary is missing, install first:
 
-  npx clawdbot-install --complete
-  curl -fsSL https://install.cheshireterminal.ai | bash
+  npx clawdbot-install
+  npx clawdbot-install --dry-run
 `);
     return 0;
   }
@@ -76,7 +76,7 @@ If the Go binary is missing, install first:
     console.error(`Clawd Bot binary not found.
 Install:
   ${plan.install.npm}
-  ${plan.install.curl}
+  ${plan.install.preview}
 `);
     process.exitCode = 1;
     return 1;
