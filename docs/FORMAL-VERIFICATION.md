@@ -1,4 +1,4 @@
-# ClawdBot formal verification — slice 01
+# ClawdBot formal verification — slices 01–02
 
 **Status: candidate; no verified receipt yet.**
 
@@ -41,3 +41,33 @@ The client supplies the pinned toolchain and Lake environment. No client compile
 The default policy, individual amount comparisons, full condition matching, address resolution, cumulative spend, external program behavior and all callers need their own coverage before a runtime-wide safety claim. A policy approval is not a transaction authorization or a proof of economic safety.
 
 No keys, RPC calls, trading, signing, broadcasting, or deployments are needed for the checks.
+
+## Slice 02 — cumulative spend cap
+
+[formal/SpendCap.lean](../formal/SpendCap.lean) models a cumulative-spend
+ledger over `Nat`: state `{spent, cap}`, invariant `spent <= cap`, a spend
+accepted iff `amount <= cap - spent`, and a rejected spend returning the
+state exactly unchanged. Its 10 theorems prove invariant preservation,
+monotonicity of `spent` (single spend and any sequence), rejected-spend
+and zero-spend identity, over-cap rejection regardless of history, cap
+constancy, and the headline bound: total accepted spend over any sequence
+of attempts starting from zero is at most the cap. Zero `sorry`; axiom
+dependencies are only `propext` / `Quot.sound` (or none), printed per
+theorem.
+
+The Go mirror is `SpendLedger` in `pkg/solanapolicy/spend_ledger.go`,
+checked by `spend_cap_conformance_test.go` over an exhaustive small grid
+(caps 0–6, all sequences up to length 3 over amounts 0–7) plus
+`uint64`-boundary cases. It is a pure, unwired mirror: it is not connected
+to `Evaluate` or any wallet/signing path, and the conformance test is
+finite differential evidence, not a refinement proof. The Lean model is
+over `Nat`; no `uint64` correspondence is proved.
+
+Reproduce slice 02 the same way as slice 01, adding the second file:
+
+```sh
+(cd /tmp/clawd-lean-client && lake env lean -DwarningAsError=true "$BOT/formal/SpendCap.lean")
+go test -count=1 ./pkg/solanapolicy ./pkg/laws
+```
+
+Coverage map and future slices: [LEAN-REWRITE-MAP.md](LEAN-REWRITE-MAP.md).

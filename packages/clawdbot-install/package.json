@@ -1,6 +1,6 @@
 {
   "name": "clawdbot-install",
-  "version": "1.0.4-rc.1",
+  "version": "1.0.4-rc.2",
   "description": "One-shot source-build installer for the pinned ClawdBot Go runtime",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE-BOUNDARY.md",
@@ -10,7 +10,7 @@
     "url": "git+https://github.com/Solizardking/clawd-bot.git",
     "directory": "packages/clawdbot-install"
   },
-  "homepage": "https://github.com/Solizardking/clawd-bot#readme",
+  "homepage": "https://clawdbot.party",
   "bugs": {
     "url": "https://github.com/Solizardking/clawd-bot/issues"
   },
@@ -27,8 +27,7 @@
     "x402",
     "zk",
     "ooda",
-    "cheshireterminal",
-    "install.onchainai.fund"
+    "clawdbot.party"
   ],
   "engines": {
     "node": ">=20"

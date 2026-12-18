@@ -36,8 +36,8 @@ Linux/macOS x64 or arm64; Node 20+ (22 recommended), Git, and Go 1.26.4 required
 Once the candidate versions are published:
 
 ```sh
-npx --yes clawdbot-install@1.0.4-rc.1 --dry-run
-npx --yes clawdbot-install@1.0.4-rc.1
+npx --yes clawdbot-install@1.0.4-rc.2 --dry-run
+npx --yes clawdbot-install@1.0.4-rc.2
 export PATH="$HOME/.local/bin:$PATH"
 clawdbot version
 npx --yes clawd-bot@1.0.1-rc.1 version
